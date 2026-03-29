@@ -3,73 +3,772 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Noggin</title>
+  <title>Happy Noggin &mdash; Unf*ck Your Mind</title>
+  <meta name="description" content="Happy Noggin combines EEG sensors with brainwave entrainment — pulsed light and sound — to shift your mental state into a healthier one. $69.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --green: #2dd97a;
+      --green-dark: #1aaa5a;
+      --cream: #f5f0e8;
+      --charcoal: #1a1a1a;
+      --mid: #3a3a3a;
+      --muted: rgba(26,26,26,0.55);
+      --light-bg: #f7f4ee;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: linear-gradient(135deg, #0a0014 0%, #1a002a 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: #fff;
-      overflow: hidden;
-    }
-    .container {
-      text-align: center;
-      padding: 2rem;
-      max-width: 600px;
-    }
-    .emoji {
-      font-size: 5rem;
-      display: block;
-      margin-bottom: 1.5rem;
-      animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #e879f9;
-      margin-bottom: 0.75rem;
-    }
-    .tagline {
-      font-size: 1.2rem;
-      opacity: 0.7;
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-    .body {
-      font-size: 1rem;
-      opacity: 0.55;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
       line-height: 1.6;
     }
-    .dot {
-      width: 8px; height: 8px;
-      background: #e879f9;
-      border-radius: 50%;
-      display: inline-block;
-      margin: 2rem auto 0;
-      animation: pulse 2s ease-in-out infinite;
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26,26,26,0.08);
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.6); }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span { font-size: 1.1rem; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .btn-nav {
+      background: var(--green) !important;
+      color: var(--charcoal) !important;
+      padding: 0.5rem 1.25rem;
+      font-weight: 700 !important;
+      border-radius: 100px;
+    }
+    .btn-nav:hover { background: var(--green-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5rem 5rem;
+      gap: 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-dark);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border-radius: 100px;
+      transition: all 0.2s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--charcoal);
+    }
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(45,217,122,0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      border: 2px solid rgba(26,26,26,0.2);
+    }
+    .btn-secondary:hover {
+      border-color: var(--charcoal);
+      transform: translateY(-1px);
+    }
+
+    .hero-img-wrap {
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+    }
+
+    .hero-price-badge {
+      position: absolute;
+      bottom: 2rem;
+      left: -2rem;
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .hero-price-badge .price {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .hero-price-badge .label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--charcoal);
+      overflow: hidden;
+      padding: 0.75rem 0;
+    }
+
+    .ticker {
+      display: flex;
+      animation: ticker 25s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--green);
+      padding: 0 2.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 6rem 5rem;
+    }
+
+    .how-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .how-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    .how-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .how-section p {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.65);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .how-img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    /* ── STATES ── */
+    .states-section {
+      padding: 6rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .states-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .states-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .states-section .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 3.5rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .state-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(26,26,26,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .state-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    }
+
+    .state-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .state-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--charcoal);
+    }
+
+    .state-card .wave {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      background: rgba(45,217,122,0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+
+    .state-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── PRODUCT / SHOP ── */
+    .shop-section {
+      background: var(--light-bg);
+      border-top: 1px solid rgba(26,26,26,0.08);
+      border-bottom: 1px solid rgba(26,26,26,0.08);
+      padding: 6rem 5rem;
+    }
+
+    .shop-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .shop-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .shop-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+
+    .shop-info h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .shop-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .shop-info p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .shop-features {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .shop-features li {
+      font-size: 0.88rem;
+      color: var(--mid);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .shop-features li::before {
+      content: '&#10003;';
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ── SCIENCE ── */
+    .science-section {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 6rem 5rem;
+    }
+
+    .science-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .science-inner .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    .science-inner h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .science-inner > p {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.65);
+      line-height: 1.8;
+      max-width: 660px;
+      margin: 0 auto 3rem;
+    }
+
+    .science-img {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 16px;
+      opacity: 0.85;
+    }
+
+    .science-btn {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--green);
+      color: var(--charcoal);
+      font-weight: 700;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .science-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 6rem 5rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-section .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+
+    .contact-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .contact-section p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(245,240,232,0.5);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--green); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero, .how-inner, .shop-inner { grid-template-columns: 1fr; gap: 3rem; padding: 6rem 2rem 3rem; }
+      .how-section, .states-section, .shop-section, .science-section, .contact-section { padding: 4rem 1.5rem; }
+      .states-grid { grid-template-columns: 1fr; }
+      nav { padding: 0.9rem 1.25rem; }
+      .nav-links li:not(:last-child) { display: none; }
+      .hero-price-badge { left: 0; }
+      footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <span class="emoji">🧠</span>
-    <h1>Happy Noggin</h1>
-    <p class="tagline">Brainwaves for a better mood.</p>
-    <p class="body">Your brain deserves good vibes. We're working on it.</p>
-    <div class="dot"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#top"><span>&#128512;&#129504;</span> Happy Noggin</a>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#shop" class="btn-nav">GET HAPPY &rarr;</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="top" style="background:var(--cream);">
+    <div class="hero">
+      <div>
+        <p class="hero-eyebrow">Brainwave Entrainment Device</p>
+        <h1>Happy Noggin:<br><em>Unf*ck your Mind</em></h1>
+        <p class="hero-sub">Analyze your brain then use pulsed light and sound to shift your brainwaves into a healthier state.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">GET HAPPY &rarr;</a>
+          <a href="#about" class="btn btn-secondary">How It Works</a>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="images/hero-device.jpg" alt="Happy Noggin V1 prototype device">
+        <div class="hero-price-badge">
+          <div class="price">$69</div>
+          <div class="label">Happy Noggin V1</div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>&#128512; UNF*CK YOUR MIND</span>
+      <span>&#127904; PULSED LIGHT + SOUND</span>
+      <span>&#9889; EEG BRAINWAVE ANALYSIS</span>
+      <span>&#127774; SHIFT YOUR MENTAL STATE</span>
+      <span>&#129504; YAY SCIENCE!</span>
+      <span>&#128512; HAPPY NOGGIN V1</span>
+      <span>&#127908; BRAINWAVE ENTRAINMENT</span>
+      <span>&#128522; JUST $69</span>
+      <span>&#128512; UNF*CK YOUR MIND</span>
+      <span>&#127904; PULSED LIGHT + SOUND</span>
+      <span>&#9889; EEG BRAINWAVE ANALYSIS</span>
+      <span>&#127774; SHIFT YOUR MENTAL STATE</span>
+      <span>&#129504; YAY SCIENCE!</span>
+      <span>&#128512; HAPPY NOGGIN V1</span>
+      <span>&#127908; BRAINWAVE ENTRAINMENT</span>
+      <span>&#128522; JUST $69</span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="about" class="how-section">
+    <div class="how-inner">
+      <div>
+        <p class="how-eyebrow">Brain Training + Measurement</p>
+        <h2>Check this sh*t out</h2>
+        <p>The Happy Noggin combines EEG sensors with brainwave entrainment, turning your mental state into a tunable and interactive process, depending on your needs.</p>
+        <p>Feeling frazzled? The EEG detects your stress levels and switches on a calming delta wave track to melt away tension. Need a productivity boost? It&rsquo;ll pump up the beta waves to get your neurons firing.</p>
+        <p style="color:var(--green); font-weight:600;">Happy Noggin is like having a DJ for your brain, tuning you into the perfect mental groove every time.</p>
+      </div>
+      <img class="how-img" src="images/hero-device.jpg" alt="Happy Noggin device internals — ESP32, EEG sensors, LED array">
+    </div>
+  </div>
+
+  <!-- BRAIN STATES -->
+  <section class="states-section">
+    <p class="states-eyebrow">What It Does</p>
+    <h2>Your brain has modes.<br>We unlock them.</h2>
+    <p class="sub">Using pulsed light and sound at specific frequencies, Happy Noggin drives your brainwaves into the state you actually want to be in.</p>
+
+    <div class="states-grid">
+      <div class="state-card">
+        <div class="state-icon">&#128171;</div>
+        <span class="wave">Delta &mdash; 0.5&ndash;4 Hz</span>
+        <h3>Deep Calm</h3>
+        <p>Feeling frazzled? Delta wave stimulation melts away tension and induces deep relaxation. Your nervous system gets a hard reset.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-icon">&#9889;</div>
+        <span class="wave">Beta &mdash; 14&ndash;30 Hz</span>
+        <h3>Peak Focus</h3>
+        <p>Need a productivity boost? Beta wave entrainment gets your neurons firing, sharpening attention and accelerating cognitive performance.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-icon">&#127774;</div>
+        <span class="wave">Alpha &mdash; 8&ndash;14 Hz</span>
+        <h3>Flow State</h3>
+        <p>Alpha waves are the sweet spot between alert and relaxed. Creativity, learning, and that &ldquo;in the zone&rdquo; feeling all live here.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-icon">&#128164;</div>
+        <span class="wave">Theta &mdash; 4&ndash;8 Hz</span>
+        <h3>Deep Rest</h3>
+        <p>Theta entrainment induces the drowsy, hypnagogic state between wake and sleep &mdash; ideal for meditation, recovery, and emotional processing.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-icon">&#127908;</div>
+        <span class="wave">Gamma &mdash; 30&ndash;100 Hz</span>
+        <h3>Hyper-Learning</h3>
+        <p>Gamma waves are associated with high-level cognition, memory formation, and bursts of insight. Your brain at its most connected.</p>
+      </div>
+      <div class="state-card">
+        <div class="state-icon">&#129504;</div>
+        <span class="wave">Adaptive EEG</span>
+        <h3>Real-Time Feedback</h3>
+        <p>The EEG sensors measure what your brain is actually doing and adapt the stimulus automatically. It&rsquo;s biofeedback, not a preset playlist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <div id="shop" class="shop-section">
+    <div class="shop-inner">
+      <img class="shop-img" src="images/shop-product.jpg" alt="Happy Noggin V1 — brainwave entrainment device">
+      <div class="shop-info">
+        <p class="shop-eyebrow">Available Now</p>
+        <h2>NOGGIN V1</h2>
+        <div class="shop-price">$69</div>
+        <p>The first Happy Noggin prototype. Built in 24 hours at an AI-health hackathon, based on peer-reviewed neuroscience research. Rough around the edges, powerful in practice.</p>
+        <p>EEG sensors read your brainwave state in real-time. Pulsed LEDs and audio tones entrain your brain toward the target frequency. It actually works.</p>
+        <ul class="shop-features">
+          <li>EEG brainwave sensing (real-time)</li>
+          <li>Pulsed light entrainment (LED array)</li>
+          <li>Sound frequency pairing</li>
+          <li>ESP32 microcontroller</li>
+          <li>All 5 major brainwave states</li>
+          <li>Open-source firmware</li>
+        </ul>
+        <a href="mailto:hello@happynogg.in" class="btn btn-primary" style="font-size:0.9rem; padding: 1rem 2.5rem;">GET HAPPY &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCIENCE -->
+  <div class="science-section">
+    <div class="science-inner">
+      <p class="eyebrow">The Research</p>
+      <h2>WTF is Brainwave Entrainment</h2>
+      <p>
+        This sh*t is dope. Seriously one of the best things to do to kick your mind into a different state. Our brains were made with built-in input devices called our eyes and ears. Using light and sound, we can stimulate deeper patterns in the brain to shift our mental state.
+      </p>
+      <p style="color:rgba(245,240,232,0.65); font-size:1rem; max-width:660px; margin:0 auto 2rem; line-height:1.8;">
+        By pairing a stimulus with a measurement device, we can fine-tune different patterns to ensure a happier noggin. The Happy Noggin V1 is built and based on numerous research papers.
+      </p>
+      <img class="science-img" src="images/about-diagram-1.png" alt="Brainwave entrainment research diagram">
+      <br>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=brainwave+entrainment" target="_blank" rel="noopener" class="science-btn">Check out the Science &rarr;</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-section">
+    <p class="eyebrow">Get In Touch</p>
+    <h2>Contact Us</h2>
+    <p>
+      Wondering how the hell this all works? Do you want to have us parachute in to zap your brain with LEDs and heavy metal jams? We probably won&rsquo;t do that but you can ask us anyways.
+    </p>
+    <a href="mailto:hello@happynogg.in" class="btn btn-primary" style="font-size:0.9rem; padding:1rem 2.5rem;">GIVE US YOUR INFO &rarr;</a>
+    <p style="margin-top:1.5rem; font-size:0.82rem; color:var(--muted);">hello@happynogg.in</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">&#128512;&#129504; Happy Noggin</span>
+    <ul class="footer-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span style="font-size:0.7rem; letter-spacing:0.05em;">&copy; 2025 Happy Noggin &middot; happynogg.in</span>
+  </footer>
+
 </body>
 </html>
