@@ -1,2 +1,12 @@
 [build]
   publish = "."
+
+# Applied to every path. Build settings above are unchanged; this site has no redirects.
+[[headers]]
+  for = "/*"
+
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
