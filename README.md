@@ -1,10 +1,14 @@
 # Happy Noggin
 
-Static site for Happy Noggin, an EEG brainwave-entrainment device.
+Static site for Happy Noggin, an experimental wearable hardware project combining EEG sensing with pulsed light and sound output.
 
-**Live:** https://happynogg.in
+Happy Noggin is an experimental hardware project, not a medical device, and makes no health, diagnostic, or treatment claims. Pulsed light is not suitable for people with photosensitive epilepsy.
 
-Netlify publishes this repository from the root (`publish = "."` in `netlify.toml`).
+A Kickstarter launch is planned for November 28, 2028. The working prototype, safety review, and final specs are in development. There is no 2028 holiday shipping, and the site does not offer the hardware for purchase.
+
+**Site:** https://happynogg.in
+
+Netlify publishes the production branch from the repository root (`publish = "."` in `netlify.toml`).
 
 ## Preview locally
 
