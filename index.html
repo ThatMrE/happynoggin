@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Noggin &mdash; Unf*ck Your Mind</title>
-  <meta name="description" content="Happy Noggin combines EEG sensors with brainwave entrainment — pulsed light and sound — to shift your mental state into a healthier one. $69.">
+  <title>Happy Noggin &mdash; Experimental Wearable Hardware</title>
+  <meta name="description" content="Experimental wearable hardware combining EEG sensing with pulsed light and sound output. Not a medical device. Kickstarter planned for November 28, 2028.">
   <link rel="canonical" href="https://happynogg.in/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Happy Noggin">
   <meta property="og:url" content="https://happynogg.in/">
-  <meta property="og:title" content="Happy Noggin — Unf*ck Your Mind">
-  <meta property="og:description" content="Happy Noggin combines EEG sensors with brainwave entrainment — pulsed light and sound — to shift your mental state into a healthier one. $69.">
+  <meta property="og:title" content="Happy Noggin — Experimental Wearable Hardware">
+  <meta property="og:description" content="Experimental wearable hardware combining EEG sensing with pulsed light and sound output. Not a medical device. Kickstarter planned for November 28, 2028.">
   <meta property="og:image" content="https://happynogg.in/images/hero-device.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Happy Noggin — Unf*ck Your Mind">
-  <meta name="twitter:description" content="Happy Noggin combines EEG sensors with brainwave entrainment — pulsed light and sound — to shift your mental state into a healthier one. $69.">
+  <meta name="twitter:title" content="Happy Noggin — Experimental Wearable Hardware">
+  <meta name="twitter:description" content="Experimental wearable hardware combining EEG sensing with pulsed light and sound output. Not a medical device. Kickstarter planned for November 28, 2028.">
   <meta name="twitter:image" content="https://happynogg.in/images/hero-device.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,10 @@
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 3.5rem;
+    }
 
     body {
       background: var(--cream);
@@ -48,8 +51,12 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    ::placeholder { color: #595959; opacity: 1; }
     img { display: block; max-width: 100%; }
+
+    a:focus-visible {
+      outline: 2px solid var(--charcoal);
+      outline-offset: 3px;
+    }
 
     /* ── NAV ── */
     nav {
@@ -59,9 +66,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
       padding: 1rem 3rem;
-      background: rgba(245,240,232,0.92);
-      backdrop-filter: blur(12px);
+      background: var(--cream);
       border-bottom: 1px solid rgba(26,26,26,0.08);
     }
 
@@ -80,7 +88,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2rem;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
       list-style: none;
     }
 
@@ -92,15 +101,6 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--charcoal); }
-
-    .btn-nav {
-      background: var(--green) !important;
-      color: var(--charcoal) !important;
-      padding: 0.5rem 1.25rem;
-      font-weight: 700 !important;
-      border-radius: 100px;
-    }
-    .btn-nav:hover { background: var(--green-dark) !important; }
 
     /* ── HERO ── */
     .hero {
@@ -132,6 +132,7 @@
       width: 24px;
       height: 2px;
       background: var(--green);
+      flex-shrink: 0;
     }
 
     .hero h1 {
@@ -152,8 +153,8 @@
       font-size: 1.1rem;
       color: var(--muted);
       line-height: 1.7;
-      max-width: 440px;
-      margin-bottom: 2.5rem;
+      max-width: 34rem;
+      margin-bottom: 2rem;
     }
 
     .hero-actions {
@@ -194,43 +195,41 @@
       transform: translateY(-1px);
     }
 
-    .hero-img-wrap {
-      position: relative;
-    }
-
     .hero-img {
       width: 100%;
-      aspect-ratio: 3/4;
+      aspect-ratio: 4/3;
       object-fit: cover;
       border-radius: 24px;
       box-shadow: 0 24px 80px rgba(0,0,0,0.15);
     }
 
-    .hero-price-badge {
-      position: absolute;
-      bottom: 2rem;
-      left: -2rem;
-      background: var(--charcoal);
-      color: var(--white);
-      padding: 1rem 1.5rem;
-      border-radius: 16px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    .notice {
+      margin-top: 1.75rem;
+      max-width: 34rem;
+      background: var(--white);
+      border: 1px solid rgba(26,26,26,0.14);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
-    .hero-price-badge .price {
+    .notice p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--charcoal);
+    }
+
+    .notice-label {
       font-family: 'Space Mono', monospace;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--green);
-      line-height: 1;
-    }
-
-    .hero-price-badge .label {
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.6);
-      letter-spacing: 0.1em;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-top: 0.25rem;
+      display: block;
+      margin-bottom: 0.28rem;
+      color: var(--charcoal);
     }
 
     /* ── TICKER ── */
@@ -242,8 +241,13 @@
 
     .ticker {
       display: flex;
-      animation: ticker 25s linear infinite;
-      white-space: nowrap;
+      width: max-content;
+      animation: ticker 50s linear infinite;
+    }
+
+    .ticker-group {
+      display: flex;
+      flex-shrink: 0;
     }
 
     .ticker span {
@@ -294,10 +298,12 @@
 
     .how-section p {
       font-size: 1rem;
-      color: rgba(245,240,232,0.65);
+      color: rgba(245,240,232,0.78);
       line-height: 1.8;
       margin-bottom: 1rem;
     }
+
+    .how-section p:last-child { margin-bottom: 0; }
 
     .how-img {
       width: 100%;
@@ -305,7 +311,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,0.4);
     }
 
-    /* ── STATES ── */
+    /* ── OUTPUT RATES ── */
     .states-section {
       padding: 6rem 5rem;
       max-width: 1100px;
@@ -335,7 +341,7 @@
       color: var(--muted);
       font-size: 1rem;
       margin-bottom: 3.5rem;
-      max-width: 520px;
+      max-width: 38rem;
       margin-left: auto;
       margin-right: auto;
     }
@@ -358,12 +364,10 @@
       box-shadow: 0 16px 40px rgba(0,0,0,0.08);
     }
 
-    .state-icon { font-size: 2rem; margin-bottom: 1rem; }
-
     .state-card h3 {
       font-size: 1.1rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
       color: var(--charcoal);
     }
 
@@ -373,7 +377,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--green-text);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
       display: inline-block;
       background: rgba(45,217,122,0.1);
       padding: 0.2rem 0.6rem;
@@ -386,32 +390,32 @@
       line-height: 1.65;
     }
 
-    /* ── PRODUCT / SHOP ── */
-    .shop-section {
+    /* ── LAUNCH STATUS ── */
+    .launch-section {
       background: var(--light-bg);
       border-top: 1px solid rgba(26,26,26,0.08);
       border-bottom: 1px solid rgba(26,26,26,0.08);
       padding: 6rem 5rem;
     }
 
-    .shop-inner {
+    .launch-inner {
       max-width: 1100px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 5rem;
-      align-items: center;
+      align-items: start;
     }
 
-    .shop-img {
+    .launch-img {
       width: 100%;
-      aspect-ratio: 3/4;
+      aspect-ratio: 4/3;
       object-fit: cover;
       border-radius: 20px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.1);
     }
 
-    .shop-eyebrow {
+    .launch-eyebrow {
       font-family: 'Space Mono', monospace;
       font-size: 0.68rem;
       letter-spacing: 0.2em;
@@ -420,65 +424,102 @@
       margin-bottom: 1rem;
     }
 
-    .shop-info h2 {
+    .launch-info h2 {
       font-size: clamp(2rem, 3.5vw, 2.8rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
-    .shop-price {
+    .launch-date {
       font-family: 'Space Mono', monospace;
-      font-size: 2.5rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      color: var(--green-text);
-      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+      margin-bottom: 1.25rem;
     }
 
-    .shop-info p {
+    .launch-info p {
       font-size: 0.95rem;
       color: var(--muted);
       line-height: 1.75;
       margin-bottom: 1rem;
     }
 
-    .shop-features {
+    .launch-status {
       list-style: none;
-      margin: 1.5rem 0 2rem;
+      margin: 0.5rem 0 1.75rem;
+      border: 1px solid rgba(26,26,26,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .launch-status li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      border-top: 1px solid rgba(26,26,26,0.08);
+    }
+
+    .launch-status li:first-child { border-top: none; }
+
+    .launch-status li span:last-child {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-align: right;
+      color: var(--charcoal);
+    }
+
+    .launch-info h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+    }
+
+    .launch-features {
+      list-style: none;
+      margin: 0 0 0.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
     }
 
-    .shop-features li {
+    .launch-features li {
       font-size: 0.88rem;
       color: var(--mid);
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
-    .shop-features li::before {
-      content: '\2713';
-      color: var(--green-text);
-      font-weight: 700;
-      font-size: 0.9rem;
+    .launch-features li::before {
+      content: '';
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: var(--green-text);
+      flex-shrink: 0;
     }
 
-    /* ── SCIENCE ── */
-    .science-section {
+    /* ── SCOPE ── */
+    .scope-section {
       background: var(--charcoal);
       color: var(--cream);
       padding: 6rem 5rem;
     }
 
-    .science-inner {
-      max-width: 1100px;
+    .scope-inner {
+      max-width: 760px;
       margin: 0 auto;
-      text-align: center;
     }
 
-    .science-inner .eyebrow {
+    .scope-inner .eyebrow {
       font-family: 'Space Mono', monospace;
       font-size: 0.68rem;
       letter-spacing: 0.2em;
@@ -487,44 +528,25 @@
       margin-bottom: 1rem;
     }
 
-    .science-inner h2 {
+    .scope-inner h2 {
       font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .scope-inner p {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.86);
+      line-height: 1.8;
       margin-bottom: 1rem;
     }
 
-    .science-inner > p {
-      font-size: 1rem;
-      color: rgba(245,240,232,0.65);
-      line-height: 1.8;
-      max-width: 660px;
-      margin: 0 auto 3rem;
-    }
+    .scope-inner p:last-child { margin-bottom: 0; }
 
-    .science-img {
-      width: 100%;
-      max-width: 800px;
-      margin: 0 auto;
-      border-radius: 16px;
-      opacity: 0.85;
-    }
-
-    .science-btn {
-      display: inline-block;
-      margin-top: 2.5rem;
-      padding: 0.9rem 2rem;
-      background: var(--green);
-      color: var(--charcoal);
-      font-weight: 700;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      letter-spacing: 0.05em;
-      transition: all 0.2s;
-    }
-    .science-btn:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
+    .scope-inner .plain {
+      color: var(--cream);
+      font-weight: 500;
     }
 
     /* ── CONTACT ── */
@@ -533,6 +555,7 @@
       text-align: center;
       max-width: 700px;
       margin: 0 auto;
+      min-height: calc(100vh - 3.5rem);
     }
 
     .contact-section .eyebrow {
@@ -551,11 +574,22 @@
       margin-bottom: 1rem;
     }
 
-    .contact-section p {
+    .contact-section > p {
       font-size: 1rem;
       color: var(--muted);
       line-height: 1.75;
       margin-bottom: 2.5rem;
+    }
+
+    .contact-email {
+      margin: 1.5rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-email a {
+      color: var(--green-text);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
     }
 
     /* ── FOOTER ── */
@@ -582,7 +616,8 @@
 
     .footer-links {
       display: flex;
-      gap: 2rem;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
       list-style: none;
     }
 
@@ -595,14 +630,20 @@
     }
     .footer-links a:hover { color: var(--green); }
 
+    .footer-copy {
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      .hero, .how-inner, .shop-inner { grid-template-columns: 1fr; gap: 3rem; padding: 6rem 2rem 3rem; }
-      .how-section, .states-section, .shop-section, .science-section, .contact-section { padding: 4rem 1.5rem; }
+      html { scroll-padding-top: 5.75rem; }
+      .contact-section { min-height: calc(100vh - 5.75rem); }
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding: 8rem 1.5rem 3rem; }
+      .how-inner, .launch-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .how-section, .states-section, .launch-section, .scope-section, .contact-section { padding: 4rem 1.5rem; }
       .states-grid { grid-template-columns: 1fr; }
       nav { padding: 0.9rem 1.25rem; }
-      .nav-links li:not(:last-child) { display: none; }
-      .hero-price-badge { left: 0; }
       footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
     }
 
@@ -611,14 +652,12 @@
       .ticker { animation: none; }
       .nav-links a,
       .btn,
-      .science-btn,
       .state-card,
       .footer-links a {
         transition: none;
       }
       .btn-primary:hover,
       .btn-secondary:hover,
-      .science-btn:hover,
       .state-card:hover {
         transform: none;
       }
@@ -627,257 +666,169 @@
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
     <a class="nav-logo" href="#top"><span>&#128512;&#129504;</span> Happy Noggin</a>
     <ul class="nav-links">
-      <li><a href="#shop">Shop</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#signals">Signals</a></li>
+      <li><a href="#launch">Launch</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#shop" class="btn-nav">GET HAPPY &rarr;</a></li>
     </ul>
   </nav>
 
-  <!-- HERO -->
-  <div id="top" style="background:var(--cream);">
+  <main id="top">
     <div class="hero">
       <div>
-        <p class="hero-eyebrow">Brainwave Entrainment Device</p>
-        <h1>Happy Noggin:<br><em>Unf*ck your Mind</em></h1>
-        <p class="hero-sub">Analyze your brain then use pulsed light and sound to shift your brainwaves into a healthier state.</p>
+        <p class="hero-eyebrow">Experimental wearable hardware</p>
+        <h1>Happy Noggin:<br><em>experimental hardware</em></h1>
+        <p class="hero-sub">A wearable prototype that combines EEG sensing with pulsed light and sound output. A Kickstarter launch is planned for November 28, 2028.</p>
         <div class="hero-actions">
-          <a href="#shop" class="btn btn-primary">GET HAPPY &rarr;</a>
-          <a href="#about" class="btn btn-secondary">How It Works</a>
+          <a href="#launch" class="btn btn-primary">Launch status</a>
+          <a href="#about" class="btn btn-secondary">The hardware</a>
+        </div>
+        <aside class="notice" aria-label="Project notices">
+          <p><span class="notice-label">Disclaimer</span> Happy Noggin is an experimental hardware project, not a medical device, and makes no health, diagnostic, or treatment claims.</p>
+          <p><span class="notice-label">Photosensitivity</span> Pulsed light is not suitable for people with photosensitive epilepsy.</p>
+        </aside>
+      </div>
+      <img class="hero-img" src="images/hero-device.jpg" alt="Breadboard prototype with an ESP32 board, wiring, and red LEDs">
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <div class="ticker-group">
+          <span>EXPERIMENTAL WEARABLE HARDWARE</span>
+          <span>EEG SENSING</span>
+          <span>PULSED LIGHT + SOUND</span>
+          <span>NOT A MEDICAL DEVICE</span>
+          <span>NO HEALTH CLAIMS</span>
+          <span>KICKSTARTER PLANNED NOV 28, 2028</span>
+          <span>PROTOTYPE IN DEVELOPMENT</span>
+          <span>NO 2028 HOLIDAY SHIPPING</span>
+          <span>PHOTOSENSITIVITY WARNING</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>EXPERIMENTAL WEARABLE HARDWARE</span>
+          <span>EEG SENSING</span>
+          <span>PULSED LIGHT + SOUND</span>
+          <span>NOT A MEDICAL DEVICE</span>
+          <span>NO HEALTH CLAIMS</span>
+          <span>KICKSTARTER PLANNED NOV 28, 2028</span>
+          <span>PROTOTYPE IN DEVELOPMENT</span>
+          <span>NO 2028 HOLIDAY SHIPPING</span>
+          <span>PHOTOSENSITIVITY WARNING</span>
         </div>
       </div>
-      <div class="hero-img-wrap">
-        <img class="hero-img" src="images/hero-device.jpg" alt="Happy Noggin V1 prototype device">
-        <div class="hero-price-badge">
-          <div class="price">$69</div>
-          <div class="label">Happy Noggin V1</div>
+    </div>
+
+    <section id="about" class="how-section" aria-labelledby="about-heading">
+      <div class="how-inner">
+        <div>
+          <p class="how-eyebrow">Hardware</p>
+          <h2 id="about-heading">Inside the prototype</h2>
+          <p>Happy Noggin is an experimental wearable. It combines EEG sensing with pulsed light and sound output.</p>
+          <p>Electrodes are the sensing path. An LED array and an audio output produce pulses at a set rate. An ESP32 microcontroller runs the firmware that connects those parts.</p>
+          <p>The working prototype, safety review, and final specs are still in development. Names of pulse rates farther down this page are labels for the output signal.</p>
+        </div>
+        <img class="how-img" src="images/hero-device.jpg" alt="Close view of the prototype electronics: ESP32 module, breadboard, and LEDs">
+      </div>
+    </section>
+
+    <section id="signals" class="states-section" aria-labelledby="signals-heading">
+      <p class="states-eyebrow">Output signals</p>
+      <h2 id="signals-heading">Pulse rates on the hardware</h2>
+      <p class="sub">The prototype can pulse light and sound in the ranges below. Each name is a rate for that output. A sensor sample is not a diagnosis.</p>
+
+      <div class="states-grid">
+        <article class="state-card">
+          <span class="wave">0.5&ndash;4 Hz</span>
+          <h3>Delta</h3>
+          <p>Pulsed light and sound output range.</p>
+        </article>
+        <article class="state-card">
+          <span class="wave">4&ndash;8 Hz</span>
+          <h3>Theta</h3>
+          <p>Pulsed light and sound output range.</p>
+        </article>
+        <article class="state-card">
+          <span class="wave">8&ndash;14 Hz</span>
+          <h3>Alpha</h3>
+          <p>Pulsed light and sound output range.</p>
+        </article>
+        <article class="state-card">
+          <span class="wave">14&ndash;30 Hz</span>
+          <h3>Beta</h3>
+          <p>Pulsed light and sound output range.</p>
+        </article>
+        <article class="state-card">
+          <span class="wave">30&ndash;100 Hz</span>
+          <h3>Gamma</h3>
+          <p>Pulsed light and sound output range.</p>
+        </article>
+        <article class="state-card">
+          <span class="wave">Sensor</span>
+          <h3>EEG input</h3>
+          <p>Electrodes sample electrical activity at the scalp so the firmware can read it. A sample is not a diagnosis.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="launch" class="launch-section" aria-labelledby="launch-heading">
+      <div class="launch-inner">
+        <img class="launch-img" src="images/shop-product.jpg" alt="Early wearable prototype built from cardboard, tape, wood, and a cable">
+        <div class="launch-info">
+          <p class="launch-eyebrow">Pre-launch</p>
+          <h2 id="launch-heading">Kickstarter planned</h2>
+          <p class="launch-date"><time datetime="2028-11-28">November 28, 2028</time></p>
+          <p>A public Kickstarter launch is planned for November 28, 2028. The working prototype, safety review, and final specs are in development.</p>
+          <p>There is no 2028 holiday shipping. This site does not offer the hardware for purchase.</p>
+          <ul class="launch-status">
+            <li><span>Working prototype</span><span>In development</span></li>
+            <li><span>Safety review</span><span>In development</span></li>
+            <li><span>Final specs</span><span>In development</span></li>
+            <li><span>2028 holiday shipping</span><span>None</span></li>
+          </ul>
+          <h3>On the bench</h3>
+          <ul class="launch-features">
+            <li>EEG sensing front end</li>
+            <li>Pulsed light output (LED array)</li>
+            <li>Pulsed sound output</li>
+            <li>ESP32 microcontroller</li>
+            <li>Firmware in development</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <span>&#128512; UNF*CK YOUR MIND</span>
-      <span>&#127904; PULSED LIGHT + SOUND</span>
-      <span>&#9889; EEG BRAINWAVE ANALYSIS</span>
-      <span>&#127774; SHIFT YOUR MENTAL STATE</span>
-      <span>&#129504; YAY SCIENCE!</span>
-      <span>&#128512; HAPPY NOGGIN V1</span>
-      <span>&#127908; BRAINWAVE ENTRAINMENT</span>
-      <span>&#128522; JUST $69</span>
-      <span>&#128512; UNF*CK YOUR MIND</span>
-      <span>&#127904; PULSED LIGHT + SOUND</span>
-      <span>&#9889; EEG BRAINWAVE ANALYSIS</span>
-      <span>&#127774; SHIFT YOUR MENTAL STATE</span>
-      <span>&#129504; YAY SCIENCE!</span>
-      <span>&#128512; HAPPY NOGGIN V1</span>
-      <span>&#127908; BRAINWAVE ENTRAINMENT</span>
-      <span>&#128522; JUST $69</span>
-    </div>
-  </div>
+    <section id="scope" class="scope-section" aria-labelledby="scope-heading">
+      <div class="scope-inner">
+        <p class="eyebrow">Project scope</p>
+        <h2 id="scope-heading">Experimental hardware only</h2>
+        <p>Happy Noggin combines EEG sensing with pulsed light and sound output. The parts named on this page are electrodes, an LED array, an audio output, and an ESP32 controller on a wearable prototype.</p>
+        <p class="plain">Happy Noggin is an experimental hardware project, not a medical device, and makes no health, diagnostic, or treatment claims.</p>
+        <p class="plain">Pulsed light is not suitable for people with photosensitive epilepsy.</p>
+      </div>
+    </section>
 
-  <!-- HOW IT WORKS -->
-  <div id="about" class="how-section">
-    <div class="how-inner">
-      <div>
-        <p class="how-eyebrow">Brain Training + Measurement</p>
-        <h2>Check this sh*t out</h2>
-        <p>The Happy Noggin combines EEG sensors with brainwave entrainment, turning your mental state into a tunable and interactive process, depending on your needs.</p>
-        <p>Feeling frazzled? The EEG detects your stress levels and switches on a calming delta wave track to melt away tension. Need a productivity boost? It&rsquo;ll pump up the beta waves to get your neurons firing.</p>
-        <p style="color:var(--green); font-weight:600;">Happy Noggin is like having a DJ for your brain, tuning you into the perfect mental groove every time.</p>
-      </div>
-      <img class="how-img" src="images/hero-device.jpg" alt="Happy Noggin device internals — ESP32, EEG sensors, LED array">
-    </div>
-  </div>
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <p class="eyebrow">Project contact</p>
+      <h2 id="contact-heading">Contact</h2>
+      <p>Questions about the prototype or the planned November 28, 2028 Kickstarter can go to the project email.</p>
+      <a href="mailto:hello@happynogg.in" class="btn btn-primary">Email the project</a>
+      <p class="contact-email"><a href="mailto:hello@happynogg.in">hello@happynogg.in</a></p>
+    </section>
+  </main>
 
-  <!-- BRAIN STATES -->
-  <section class="states-section">
-    <p class="states-eyebrow">What It Does</p>
-    <h2>Your brain has modes.<br>We unlock them.</h2>
-    <p class="sub">Using pulsed light and sound at specific frequencies, Happy Noggin drives your brainwaves into the state you actually want to be in.</p>
-
-    <div class="states-grid">
-      <div class="state-card">
-        <div class="state-icon">&#128171;</div>
-        <span class="wave">Delta &mdash; 0.5&ndash;4 Hz</span>
-        <h3>Deep Calm</h3>
-        <p>Feeling frazzled? Delta wave stimulation melts away tension and induces deep relaxation. Your nervous system gets a hard reset.</p>
-      </div>
-      <div class="state-card">
-        <div class="state-icon">&#9889;</div>
-        <span class="wave">Beta &mdash; 14&ndash;30 Hz</span>
-        <h3>Peak Focus</h3>
-        <p>Need a productivity boost? Beta wave entrainment gets your neurons firing, sharpening attention and accelerating cognitive performance.</p>
-      </div>
-      <div class="state-card">
-        <div class="state-icon">&#127774;</div>
-        <span class="wave">Alpha &mdash; 8&ndash;14 Hz</span>
-        <h3>Flow State</h3>
-        <p>Alpha waves are the sweet spot between alert and relaxed. Creativity, learning, and that &ldquo;in the zone&rdquo; feeling all live here.</p>
-      </div>
-      <div class="state-card">
-        <div class="state-icon">&#128164;</div>
-        <span class="wave">Theta &mdash; 4&ndash;8 Hz</span>
-        <h3>Deep Rest</h3>
-        <p>Theta entrainment induces the drowsy, hypnagogic state between wake and sleep &mdash; ideal for meditation, recovery, and emotional processing.</p>
-      </div>
-      <div class="state-card">
-        <div class="state-icon">&#127908;</div>
-        <span class="wave">Gamma &mdash; 30&ndash;100 Hz</span>
-        <h3>Hyper-Learning</h3>
-        <p>Gamma waves are associated with high-level cognition, memory formation, and bursts of insight. Your brain at its most connected.</p>
-      </div>
-      <div class="state-card">
-        <div class="state-icon">&#129504;</div>
-        <span class="wave">Adaptive EEG</span>
-        <h3>Real-Time Feedback</h3>
-        <p>The EEG sensors measure what your brain is actually doing and adapt the stimulus automatically. It&rsquo;s biofeedback, not a preset playlist.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SHOP -->
-  <div id="shop" class="shop-section">
-    <div class="shop-inner">
-      <img class="shop-img" src="images/shop-product.jpg" alt="Happy Noggin V1 — brainwave entrainment device">
-      <div class="shop-info">
-        <p class="shop-eyebrow">Available Now</p>
-        <h2>NOGGIN V1</h2>
-        <div class="shop-price">$69</div>
-        <p>The first Happy Noggin prototype. Built in 24 hours at an AI-health hackathon, based on peer-reviewed neuroscience research. Rough around the edges, powerful in practice.</p>
-        <p>EEG sensors read your brainwave state in real-time. Pulsed LEDs and audio tones entrain your brain toward the target frequency. It actually works.</p>
-        <ul class="shop-features">
-          <li>EEG brainwave sensing (real-time)</li>
-          <li>Pulsed light entrainment (LED array)</li>
-          <li>Sound frequency pairing</li>
-          <li>ESP32 microcontroller</li>
-          <li>All 5 major brainwave states</li>
-          <li>Open-source firmware</li>
-        </ul>
-        <a href="#order" onclick="openOrder(event)" class="btn btn-primary" style="font-size:0.9rem; padding: 1rem 2.5rem;">GET HAPPY &rarr;</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- SCIENCE -->
-  <div class="science-section">
-    <div class="science-inner">
-      <p class="eyebrow">The Research</p>
-      <h2>WTF is Brainwave Entrainment</h2>
-      <p>
-        This sh*t is dope. Seriously one of the best things to do to kick your mind into a different state. Our brains were made with built-in input devices called our eyes and ears. Using light and sound, we can stimulate deeper patterns in the brain to shift our mental state.
-      </p>
-      <p style="color:rgba(245,240,232,0.65); font-size:1rem; max-width:660px; margin:0 auto 2rem; line-height:1.8;">
-        By pairing a stimulus with a measurement device, we can fine-tune different patterns to ensure a happier noggin. The Happy Noggin V1 is built and based on numerous research papers.
-      </p>
-      <img class="science-img" src="images/about-diagram-1.png" alt="Brainwave entrainment research diagram">
-      <br>
-      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=brainwave+entrainment" target="_blank" rel="noopener" class="science-btn">Check out the Science &rarr;</a>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div id="contact" class="contact-section">
-    <p class="eyebrow">Get In Touch</p>
-    <h2>Contact Us</h2>
-    <p>
-      Wondering how the hell this all works? Do you want to have us parachute in to zap your brain with LEDs and heavy metal jams? We probably won&rsquo;t do that but you can ask us anyways.
-    </p>
-    <a href="mailto:hello@happynogg.in" class="btn btn-primary" style="font-size:0.9rem; padding:1rem 2.5rem;">GIVE US YOUR INFO &rarr;</a>
-    <p style="margin-top:1.5rem; font-size:0.82rem; color:var(--muted);">hello@happynogg.in</p>
-  </div>
-
-  <!-- FOOTER -->
   <footer>
     <span class="footer-logo">&#128512;&#129504; Happy Noggin</span>
     <ul class="footer-links">
-      <li><a href="#shop">Shop</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#signals">Signals</a></li>
+      <li><a href="#launch">Launch</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <span style="font-size:0.7rem; letter-spacing:0.05em;">&copy; 2025 Happy Noggin &middot; happynogg.in</span>
+    <span class="footer-copy">&copy; 2026 Happy Noggin &middot; happynogg.in</span>
   </footer>
-
-  <!-- ORDER MODAL -->
-  <div id="order-modal" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; padding:1rem;">
-    <div style="background:#fff; border-radius:20px; padding:2.5rem; max-width:480px; width:100%; position:relative; max-height:90vh; overflow-y:auto;">
-      <button type="button" onclick="closeOrder()" aria-label="Close" style="position:absolute;top:1.25rem;right:1.25rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#4a4a4a;line-height:1;">&times;</button>
-      <div style="font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--green-text); margin-bottom:0.5rem;">Order Now</div>
-      <h3 style="font-size:1.6rem; font-weight:700; margin-bottom:0.25rem;">Happy Noggin V1</h3>
-      <div style="font-family:'Space Mono',monospace; font-size:1.8rem; font-weight:700; color:var(--green-text); margin-bottom:1.5rem;">$69</div>
-      <form action="https://formspree.io/f/xpwdkgnq" method="POST" onsubmit="handleOrder(event)" style="display:flex;flex-direction:column;gap:0.9rem;">
-        <input type="hidden" name="product" value="Happy Noggin V1 - $69">
-        <div>
-          <label style="font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#666;display:block;margin-bottom:0.3rem;">Full Name</label>
-          <input type="text" name="name" required placeholder="Your name" style="width:100%;padding:0.75rem 1rem;border:1.5px solid #767676;border-radius:8px;font-size:0.95rem;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--green-text)'" onblur="this.style.borderColor='#767676'">
-        </div>
-        <div>
-          <label style="font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#666;display:block;margin-bottom:0.3rem;">Email</label>
-          <input type="email" name="email" required placeholder="you@example.com" style="width:100%;padding:0.75rem 1rem;border:1.5px solid #767676;border-radius:8px;font-size:0.95rem;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--green-text)'" onblur="this.style.borderColor='#767676'">
-        </div>
-        <div>
-          <label style="font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#666;display:block;margin-bottom:0.3rem;">Shipping Address</label>
-          <textarea name="address" required placeholder="Street, City, State, ZIP" rows="3" style="width:100%;padding:0.75rem 1rem;border:1.5px solid #767676;border-radius:8px;font-size:0.95rem;font-family:inherit;outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--green-text)'" onblur="this.style.borderColor='#767676'"></textarea>
-        </div>
-        <div style="background:var(--light-bg);border-radius:8px;padding:0.75rem 1rem;font-size:0.82rem;color:#666;">
-          &#x2139;&#xfe0f; You&rsquo;ll receive a PayPal invoice at your email. Ship time ~1&ndash;2 weeks. Questions? <a href="mailto:hello@happynogg.in" style="color:var(--green-text);">hello@happynogg.in</a>
-        </div>
-        <button type="submit" id="order-submit" class="btn btn-primary" style="width:100%;padding:1rem;font-size:0.9rem;text-align:center;border:none;cursor:pointer;">
-          PLACE ORDER &mdash; $69 &rarr;
-        </button>
-        <div id="order-success" style="display:none;text-align:center;color:var(--green-text);font-weight:600;font-size:0.95rem;padding:0.5rem;">
-          &#x2705; Order received! We&rsquo;ll be in touch shortly.
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    function openOrder(e) {
-      if (e) e.preventDefault();
-      var modal = document.getElementById('order-modal');
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeOrder() {
-      document.getElementById('order-modal').style.display = 'none';
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('order-modal').addEventListener('click', function(e) {
-      if (e.target === this) closeOrder();
-    });
-
-    function handleOrder(e) {
-      e.preventDefault();
-      var btn = document.getElementById('order-submit');
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      fetch(e.target.action, {
-        method: 'POST',
-        body: new FormData(e.target),
-        headers: { 'Accept': 'application/json' }
-      }).then(function(r) {
-        if (r.ok) {
-          e.target.style.display = 'none';
-          document.getElementById('order-success').style.display = 'block';
-        } else {
-          btn.textContent = 'Error — try again';
-          btn.disabled = false;
-        }
-      }).catch(function() {
-        btn.textContent = 'Error — try again';
-        btn.disabled = false;
-      });
-    }
-  </script>
 
 </body>
 </html>
